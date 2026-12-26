@@ -1,0 +1,35 @@
+services:
+  web:
+    image: nginx:alpine
+    ports: ["8080:80"]
+    depends_on: [api]
+  api:
+    image: example/api
+    depends_on:
+      db: {condition: service_healthy}
+      cache: {condition: service_started}
+    ports:
+      - target: 3000
+        published: "8080"
+        host_ip: 127.0.0.1
+    environment:
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+  db:
+    image: postgres:17
+    healthcheck:
+      test: ["CMD", "pg_isready"]
+    volumes: [store:/var/lib/postgresql/data]
+    ports: ["127.0.0.1:5432:5432"]
+  cache:
+    image: redis:alpine
+    ports: ["6379"]
+  worker:
+    image: example/worker
+    depends_on: [cache, apix]
+  monitor:
+    image: example/monitor
+    profiles: [dev]
+    depends_on: [api]
+    ports: ["${MONITOR_PORT:-9090}:9090", "8125:8125/udp"]
+volumes:
+  store: {}

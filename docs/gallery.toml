@@ -1,0 +1,15 @@
+[[screenshots]]
+path = "docs/screenshots/quick-fix.png"
+alt = "The editor previews changing the API host port from 8080 to 8081. Issues links to both conflicting mappings."
+
+[[screenshots]]
+path = "docs/screenshots/editor-services.png"
+alt = "Services groups the stack by startup order. The API waits for a healthy database and a running cache."
+
+[[screenshots]]
+path = "docs/screenshots/ports-dark.png"
+alt = "Ports compares host bindings with container ports and marks two conflicting uses of 8080."
+
+[[screenshots]]
+path = "docs/screenshots/issues-zh.png"
+alt = "Simplified Chinese warnings link to both port mappings and a misspelled service."

@@ -1,0 +1,8 @@
+{
+  "Docker Compose Helper": "Docker Compose 助手",
+  "The editor previews changing the API host port from 8080 to 8081. Issues links to both conflicting mappings.": "编辑器预览将 API 的主机端口从 8080 改为 8081。「问题」选项卡提供两处冲突映射的链接。",
+  "Services groups the stack by startup order. The API waits for a healthy database and a running cache.": "「服务」按启动顺序分组。API 等待数据库通过健康检查并等待缓存服务启动。",
+  "Ports compares host bindings with container ports and marks two conflicting uses of 8080.": "「端口」对照显示主机绑定和容器端口，并标出两处冲突的 8080 端口映射。",
+  "Simplified Chinese warnings link to both port mappings and a misspelled service.": "简体中文警告提供两处端口映射和服务名拼写错误的位置链接。",
+  "Find Compose files, read the selected YAML and open service and port definitions. No Docker commands or network requests.": "查找 Compose 文件，读取所选 YAML 并跳转到服务和端口定义。不会执行 Docker 命令或发出网络请求。"
+}

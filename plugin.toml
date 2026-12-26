@@ -1,0 +1,54 @@
+id = "norosaroyan.docker-compose-helper"
+name = "Docker Compose Helper"
+version = "0.1.0"
+description = "Trace Docker Compose dependencies, find host port conflicts and fix broken references in YAML. Includes completion and navigation. No Docker daemon required."
+description-file = "docs/overview.md"
+change-notes-file = "CHANGELOG.md"
+authors = ["NoroSaroyan"]
+license = "MIT"
+categories = ["tools", "linters"]
+icon = "icon.svg"
+engines.openidea = "^1.25"
+wasm = "dist/plugin.wasm"
+activation = ["on-view:stack"]
+
+[capabilities]
+required = ["project.read"]
+
+[capabilities.reasons]
+"project.read" = "Find Compose files, read the selected YAML and open service and port definitions. No Docker commands or network requests."
+
+[[contributes.providers]]
+kinds = ["diagnostics", "definition", "completion", "code-actions", "hover", "document-highlights"]
+languages = ["yaml"]
+
+[[contributes.views]]
+id = "stack"
+title = "Docker Compose Helper"
+location = "right"
+icon = "stack.svg"
+web = "web/index.html"
+
+[[contributes.commands]]
+id = "show"
+title = "Docker Compose Helper"
+icon = "stack.svg"
+
+[[contributes.menus]]
+menu = "tools"
+command = "show"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "show"
+when = "!resourceIsDir && resourceSelectionCount == 1 && (resourceFilename == compose.yaml || resourceFilename == compose.yml || resourceFilename == docker-compose.yaml || resourceFilename == docker-compose.yml)"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "show"
+when = "!resourceIsDir && resourceSelectionCount == 1 && (resourceFilename == compose.yaml || resourceFilename == compose.yml || resourceFilename == docker-compose.yaml || resourceFilename == docker-compose.yml)"
+
+[[contributes.menus]]
+menu = "editorTab.context"
+command = "show"
+when = "!resourceIsDir && resourceSelectionCount == 1 && (resourceFilename == compose.yaml || resourceFilename == compose.yml || resourceFilename == docker-compose.yaml || resourceFilename == docker-compose.yml)"
