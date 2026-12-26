@@ -6,7 +6,7 @@ Find out which services need to start first, why a host port is in use twice and
 
 ## Try it in a minute
 
-1. In OpenIDEA 0.1.62 or 0.1.63, search **Settings → Plugins → Available** for **Docker Compose Helper**. To install directly, download the [signed package and SHA-256](https://github.com/NoroSaroyan/openidea-docker-compose-helper/releases/tag/v0.1.0), verify the checksum and choose **Settings → Plugins → ⚙ → Install Plugin from Package File…**.
+1. In **Settings → Plugins → Available**, search for **Docker Compose Helper**. To install directly, download the signed package and checksum for [OpenIDEA 0.1.63](https://github.com/NoroSaroyan/openidea-docker-compose-helper/releases/tag/v0.1.1) or [0.1.62](https://github.com/NoroSaroyan/openidea-docker-compose-helper/releases/tag/v0.1.0), verify the SHA-256 and choose **Settings → Plugins → ⚙ → Install Plugin from Package File…**.
 2. Open a copy of [the shop example](examples/shop/compose.yaml) in a trusted project. It has two intentional errors. You don’t need to start the services.
 3. Choose **Tools → Docker Compose Helper**. In **Issues**, click **api:13**. In the editor, choose **Show Context Actions** (Alt+Enter or ⌥↵ in the IntelliJ keymap). Preview **Change api host port from 8080 to 8081**. The container still listens on `3000`.
 4. Apply the edit. Click **Refresh** in the sidebar, then **worker:28**. Use the same action to change `apix` to `api`. Refresh again: the two warnings clear and `worker` moves into the dependency order.
@@ -61,13 +61,13 @@ RUSTUP_TOOLCHAIN=1.95.0 OPENIDEA_TYPECHECK=1 COMPOSE_HELPER_UI=1 sh tests/verify
 `dist/unsigned/` contains the API 1.25 package and SHA-256. To test that exact file on the other host, switch `OPENIDEA_SOURCE` to its prepared checkout and run these in sequence:
 
 ```sh
-export COMPOSE_HELPER_ARCHIVE="$PWD/dist/unsigned/norosaroyan.docker-compose-helper-0.1.0.oiplugin"
+export COMPOSE_HELPER_ARCHIVE="$PWD/dist/unsigned/norosaroyan.docker-compose-helper-0.1.1.oiplugin"
 sh tests/host.sh
 OPENIDEA_TYPECHECK=1 sh tests/menu.sh
 node tests/ui/verify.cjs
 ```
 
-With the v0.1.63 host, `sh tests/gallery.sh` builds and verifies the optional API 1.26 version with localized screenshots in `dist/gallery/`. Both builds use the same WebAssembly and plugin ID. Install one. OpenIDEA 0.1.62 needs the package in `dist/unsigned/`.
+**Release builds:** Tag `v0.1.0` uses the output of `tests/verify.sh` (API 1.25). For `v0.1.1`, use the v0.1.63 host and run `sh tests/gallery.sh` after verification. It sets the API requirement to 1.26 and adds the localized screenshots from `docs/gallery.toml`. The archive to sign is in `dist/gallery/`. Both public releases run the same checks. Local builds are unsigned.
 
 Two optional reference tests use the Docker Compose CLI on synthetic input and read the [pinned `docker/awesome-compose` examples](https://github.com/docker/awesome-compose/tree/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959). Neither starts containers.
 

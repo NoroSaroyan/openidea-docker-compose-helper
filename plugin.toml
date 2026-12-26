@@ -1,6 +1,6 @@
 id = "norosaroyan.docker-compose-helper"
 name = "Docker Compose Helper"
-version = "0.1.0"
+version = "0.1.1"
 description = "Trace Docker Compose dependencies, find host port conflicts and fix broken references in YAML. Includes completion and navigation. No Docker daemon required."
 description-file = "docs/overview.md"
 change-notes-file = "CHANGELOG.md"
